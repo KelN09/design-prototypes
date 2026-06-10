@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design prototypes</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f3;
+      color: #1a1a18;
+      padding: 2rem 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #e0dfd7;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    header p {
+      font-size: 14px;
+      color: #6b6b67;
+      margin-top: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e0dfd7;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      transition: border-color 0.15s;
+    }
+
+    .card:hover { border-color: #b0afa8; }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .tag-ui   { background: #dbeafe; color: #1e40af; }
+    .tag-flow { background: #dcfce7; color: #166534; }
+    .tag-data { background: #fef9c3; color: #854d0e; }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #6b6b67;
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e0dfd7;
+    }
+
+    .card-footer span { font-size: 12px; color: #9b9b97; }
+
+    .card-footer a {
+      font-size: 13px;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .card-footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Design prototypes</h1>
+    <p>Work in progress &mdash; internal use only</p>
+  </header>
+
+  <div class="grid">
+
+    <div class="card">
+      <span class="tag tag-ui">UI</span>
+      <h3>Electoral guidance</h3>
+      <p>Standalone electoral guidance prototype</p>
+      <div class="card-footer">
+        <span>Updated 10 Jun</span>
+        <a href="electoral-guidance.html">Open &rarr;</a>
+      </div>
+    </div>
+
+    <!-- To add more prototypes, copy the .card block above and update the details -->
+
+  </div>
+
+</body>
+</html>
