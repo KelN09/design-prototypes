@@ -1,0 +1,207 @@
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'DM Sans',sans-serif}
+.hero{display:flex;width:100%;min-height:520px;background:#E8006E;position:relative;overflow:hidden}
+.hero-left{width:36%;min-width:240px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:48px 36px;position:relative;z-index:3;flex-shrink:0}
+.hero-left h1{font-size:34px;font-weight:700;color:#fff;line-height:1.15;margin-bottom:28px}
+.word-wrap{position:relative;display:inline-block;overflow:hidden}
+.word-bar{position:absolute;inset:0;background:#fff;transform:scaleY(0);transform-origin:top center;animation:barWipe 0.5s cubic-bezier(0.4,0,0.2,1) 0.6s forwards}
+@keyframes barWipe{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+.word-text{position:relative;z-index:2;padding:0 6px;display:inline-block;color:#fff;animation:textToPink 0.5s cubic-bezier(0.4,0,0.2,1) 0.6s forwards}
+@keyframes textToPink{0%{color:#fff}100%{color:#E8006E}}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;background:#E8006E;border:1px solid #fff;color:#fff;padding:11px 20px 11px 22px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap;border-radius:5px}
+.hero-cta:hover{background:#fff;color:#E8006E}
+.hero-cta .arrow{font-size:16px;transition:transform .2s}
+.hero-cta:hover .arrow{transform:translateX(3px)}
+.grid-container{flex:1;position:relative;overflow:hidden}
+.grid-wrap{position:absolute;inset:0;background:#E8006E}
+.tile{position:absolute;overflow:hidden;cursor:default;transition:transform 0.55s cubic-bezier(0.4,0,0.2,1),opacity 0.55s cubic-bezier(0.4,0,0.2,1)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile-overlay{position:absolute;inset:0;background:rgba(232,0,110,0);transition:background .25s;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.tile.interactive .tile-overlay{background:rgba(232,0,110,0.40)}
+.tile.interactive{cursor:pointer}
+.tile.interactive:hover .tile-overlay{background:rgba(232,0,110,0.55)}
+.tile.interactive:hover img{transform:scale(1.05)}
+.story-label{color:#fff;font-weight:600;text-align:center;line-height:1.4;text-shadow:0 1px 6px rgba(0,0,0,0.3);pointer-events:none;padding:0 8px}
+.story-label .s-name,.story-label .s-word{display:block}
+.story-label .s-word{font-weight:400}
+.tile.size-large .story-label{font-size:15px}
+.tile.size-medium .story-label{font-size:13px}
+.tile.size-small .story-label{font-size:12px}
+.grid-panel{position:absolute;inset:0;z-index:6;display:flex;pointer-events:none;visibility:hidden}
+.panel-img-wrap{position:absolute;top:0;left:0;bottom:0;width:100%;transition:width 0.5s cubic-bezier(0.4,0,0.2,1);overflow:hidden;z-index:1}
+.panel-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.panel-body{position:absolute;top:0;right:0;bottom:0;width:52%;background:#fff;padding:36px 44px 0 44px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;transform:translateX(100%);transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);z-index:2}
+.panel-body.pushed{transform:translateX(0)}
+.panel-loc{display:flex;align-items:center;gap:5px;font-size:11px;color:#1a1a1a;font-weight:500;margin-bottom:14px}
+.pin-icon{width:12px;height:12px;flex-shrink:0}
+.panel-name{font-size:28px;font-weight:700;color:#1a1a1a;line-height:1.15;margin-bottom:16px}
+.panel-tagline{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:12px;line-height:1.4}
+.panel-intro{font-size:13px;color:#555;line-height:1.75;font-weight:400;flex:1}
+.panel-cta-wrap{border-top:1px solid #FBCDD7;padding:26px 44px 16px;margin-top:auto;margin-left:-44px;margin-right:-44px}
+.panel-cta{display:inline-flex;align-items:center;gap:6px;color:#1a1a1a;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;border:none;background:none;padding:0;transition:color .2s}
+.panel-cta:hover{color:#E8006E}
+.arrow-icon{width:18px;height:18px;flex-shrink:0;transition:transform .2s}
+.panel-cta:hover .arrow-icon{transform:translateX(3px)}
+.panel-close{position:absolute;top:16px;right:16px;width:49px;height:49px;border-radius:50%;background:#E8006E;border:none;cursor:pointer;z-index:7;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.panel-close:hover{background:#c4005a}
+.panel-close svg{width:16px;height:16px}
+</style>
+<div class="hero">
+  <div class="hero-left">
+    <h1><span class="word-wrap"><span class="word-bar"></span><span class="word-text">Engineering</span></span><br>a safer world</h1>
+    <a class="hero-cta" href="#" onclick="return false;">See all stories <span class="arrow">›</span></a>
+  </div>
+  <div class="grid-container" id="gc">
+    <div class="grid-wrap" id="grid"></div>
+    <div class="grid-panel" id="panel">
+      <button class="panel-close" id="closeBtn">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="panel-img-wrap" id="piw"><img id="pImg" src="" alt=""/></div>
+      <div class="panel-body" id="pb">
+        <div class="panel-loc">
+          <svg class="pin-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.686 2 6 4.686 6 8c0 4.5 6 12 6 12s6-7.5 6-12c0-3.314-2.686-6-6-6z" stroke="#E8006E" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="8" r="2" stroke="#E8006E" stroke-width="1.5"/></svg>
+          <span id="pLoc"></span>
+        </div>
+        <div class="panel-name" id="pName"></div>
+        <div class="panel-tagline" id="pTag"></div>
+        <div class="panel-intro" id="pIntro"></div>
+        <div class="panel-cta-wrap">
+          <a class="panel-cta" href="#" onclick="return false;">Read the full story
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#E8006E" stroke-width="1.5"/><path d="M10 8l4 4-4 4" stroke="#E8006E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+var lr='https://www.lrfoundation.org.uk/sites/default/files/styles/';
+var photos=[
+  lr+'16_9_media_2xl/public/2024-04/Focus%20on%20risk%20and%20gender.png?h=0676d5a4&itok=8o6eAhIO',
+  lr+'16_9_media_2xl/public/2024-08/seasep%201.jpg?h=0a9d985d&itok=xLpdtWov',
+  lr+'16_9_media_2xl/public/2024-09/DSC_9184_0809-min.jpg?h=a62bec9e&itok=2-QjbXpV',
+  lr+'16_9_media_2xl/public/2024-09/Engineering%20X%20grants%20%C2%A31mil%20to%20improve%20engineering%20education.jpeg?h=50ac4999&itok=hlX0QhQG',
+  'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=800&q=80',
+  'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=800&q=80',
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80',
+  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=80',
+  'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=800&q=80',
+  'https://images.unsplash.com/photo-1619895862022-09114b41f16f?w=800&q=80',
+  'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80',
+  'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80'
+];
+var stories=[
+  {label:"Uzma's story",   name:"Uzma's Story",   loc:'Location, Country',tag:'Placeholder tagline for Uzma.',   intro:'Placeholder introduction for Uzma. This will be replaced with real copy once provided. A 2–3 sentence summary that draws the reader in and sets the scene.'},
+  {label:"Alberto's story",name:"Alberto's Story", loc:'Location, Country',tag:'Placeholder tagline for Alberto.',intro:'Placeholder introduction for Alberto. This will be replaced with real copy once provided. A 2–3 sentence summary that draws the reader in and sets the scene.'},
+  {label:"Sanjam's story", name:"Sanjam's Story",  loc:'Location, Country',tag:'Placeholder tagline for Sanjam.', intro:'Placeholder introduction for Sanjam. This will be replaced with real copy once provided. A 2–3 sentence summary that draws the reader in and sets the scene.'},
+  {label:"Simon's story",  name:"Simon's Story",   loc:'Location, Country',tag:'Placeholder tagline for Simon.',  intro:'Placeholder introduction for Simon. This will be replaced with real copy once provided. A 2–3 sentence summary that draws the reader in and sets the scene.'},
+  {label:"Leigh's story",  name:"Leigh's Story",   loc:'Location, Country',tag:'Placeholder tagline for Leigh.',  intro:'Placeholder introduction for Leigh. This will be replaced with real copy once provided. A 2–3 sentence summary that draws the reader in and sets the scene.'}
+];
+var featured=[
+  {story:0,cs:1,ce:3,rs:1,re:3,size:'large', photo:'https://www.lrfoundation.org.uk/sites/default/files/styles/16_9_media_2xl/public/2024-12/Funding%20call%20news%20article%20banner%20final.jpg?h=8cbf9ee7&itok=Db-o_U5e'},
+  {story:1,cs:5,ce:6,rs:1,re:3,size:'medium',photo:lr+'16_9_media_2xl/public/2024-08/seasep%201.jpg?h=0a9d985d&itok=xLpdtWov'},
+  {story:2,cs:2,ce:4,rs:3,re:5,size:'large', photo:'https://www.lrfoundation.org.uk/sites/default/files/styles/uncropped_huge/public/2026-05/Sanjam%20Gupta.jpg?itok=67Tuefu-'},
+  {story:3,cs:4,ce:5,rs:2,re:3,size:'small', photo:lr+'16_9_media_2xl/public/2024-09/DSC_9184_0809-min.jpg?h=a62bec9e&itok=2-QjbXpV'},
+  {story:4,cs:5,ce:6,rs:3,re:5,size:'medium',photo:lr+'16_9_media_2xl/public/2024-09/Engineering%20X%20grants%20%C2%A31mil%20to%20improve%20engineering%20education.jpeg?h=50ac4999&itok=hlX0QhQG'}
+];
+var COLS=5,ROWS=4,GAP=1;
+var con=document.getElementById('gc'),grid=document.getElementById('grid'),panel=document.getElementById('panel');
+var piw=document.getElementById('piw'),pb=document.getElementById('pb');
+var tiles=[],isOpen=false,active=null;
+
+function layout(){
+  var W=con.offsetWidth,H=con.offsetHeight,cw=(W-(COLS-1)*GAP)/COLS,rh=(H-(ROWS-1)*GAP)/ROWS;
+  tiles.forEach(function(t){
+    var l=(t.col-1)*(cw+GAP),top=(t.row-1)*(rh+GAP),w=t.cs*cw+(t.cs-1)*GAP,h=t.rs*rh+(t.rs-1)*GAP;
+    t.el.style.left=l+'px';t.el.style.top=top+'px';t.el.style.width=w+'px';t.el.style.height=h+'px';
+    t.nl=l;t.nt=top;t.nw=w;t.nh=h;t.cx=l+w/2;t.cy=top+h/2;
+  });
+}
+
+function build(){
+  var occ={};
+  function mark(cs,ce,rs,re){for(var c=cs;c<ce;c++)for(var r=rs;r<re;r++)occ[c+','+r]=true;}
+  featured.forEach(function(f){
+    var div=document.createElement('div');div.className='tile interactive size-'+f.size;
+    var img=document.createElement('img');img.src=f.photo;
+    var ov=document.createElement('div');ov.className='tile-overlay';
+    var lbl=document.createElement('div');lbl.className='story-label';
+    var p=stories[f.story].label.split("'s ");
+    lbl.innerHTML='<span class="s-name">'+p[0]+'\'s</span><span class="s-word">story</span>';
+    ov.appendChild(lbl);div.appendChild(img);div.appendChild(ov);grid.appendChild(div);
+    var t={el:div,col:f.cs,row:f.rs,cs:f.ce-f.cs,rs:f.re-f.rs,photo:f.photo,si:f.story};
+    tiles.push(t);mark(f.cs,f.ce,f.rs,f.re);
+    (function(tile,fi){div.addEventListener('click',function(){if(!isOpen)open(tile,fi);});})(t,f);
+  });
+  var pi=0;
+  for(var r=1;r<=ROWS;r++)for(var c=1;c<=COLS;c++)if(!occ[c+','+r]){
+    var div=document.createElement('div');div.className='tile';
+    var img=document.createElement('img');img.src=photos[pi%photos.length];pi++;
+    var ov=document.createElement('div');ov.className='tile-overlay';
+    div.appendChild(img);div.appendChild(ov);grid.appendChild(div);
+    tiles.push({el:div,col:c,row:r,cs:1,rs:1});mark(c,c+1,r,r+1);
+  }
+  layout();
+}
+
+function open(tile,f){
+  isOpen=true;active=tile;
+  var W=con.offsetWidth,H=con.offsetHeight,s=stories[f.story];
+  document.getElementById('pImg').src=f.photo;
+  document.getElementById('pName').textContent=s.name;
+  document.getElementById('pLoc').textContent=s.loc;
+  document.getElementById('pTag').textContent=s.tag;
+  document.getElementById('pIntro').textContent=s.intro;
+  piw.style.transition='none';piw.style.width='100%';
+  pb.style.transition='none';pb.classList.remove('pushed');
+  panel.style.visibility='hidden';panel.style.pointerEvents='none';
+  tiles.forEach(function(t){
+    if(t===tile){
+      t.el.style.transition='left .55s cubic-bezier(.4,0,.2,1),top .55s cubic-bezier(.4,0,.2,1),width .55s cubic-bezier(.4,0,.2,1),height .55s cubic-bezier(.4,0,.2,1)';
+      t.el.style.left='0';t.el.style.top='0';t.el.style.width=W+'px';t.el.style.height=H+'px';t.el.style.zIndex='5';
+    } else {
+      var dx=t.cx-tile.cx,dy=t.cy-tile.cy,d=Math.sqrt(dx*dx+dy*dy)||1;
+      t.el.style.transition='transform .55s cubic-bezier(.4,0,.2,1),opacity .55s cubic-bezier(.4,0,.2,1)';
+      t.el.style.transform='translate('+(dx/d*W*.9)+'px,'+(dy/d*H*.9)+'px) scale(.8)';
+      t.el.style.opacity='0';t.el.style.zIndex='1';
+    }
+  });
+  setTimeout(function(){
+    var ov=tile.el.querySelector('.tile-overlay');
+    if(ov){ov.style.transition='background .35s ease';ov.style.background='rgba(232,0,110,0)';}
+    setTimeout(function(){
+      panel.style.visibility='visible';panel.style.pointerEvents='all';
+      piw.style.transition='width .5s cubic-bezier(.4,0,.2,1)';piw.style.width='48%';
+      pb.style.transition='transform .5s cubic-bezier(.4,0,.2,1)';pb.classList.add('pushed');
+    },320);
+  },520);
+}
+
+function close(){
+  if(!isOpen)return;
+  piw.style.transition='width .45s cubic-bezier(.4,0,.2,1)';piw.style.width='100%';
+  pb.style.transition='transform .45s cubic-bezier(.4,0,.2,1)';pb.classList.remove('pushed');
+  setTimeout(function(){
+    panel.style.visibility='hidden';panel.style.pointerEvents='none';
+    var ov=active.el.querySelector('.tile-overlay');
+    if(ov){ov.style.transition='background .3s ease';ov.style.background='rgba(232,0,110,.4)';}
+    tiles.forEach(function(t){
+      if(t===active){
+        t.el.style.transition='left .5s cubic-bezier(.4,0,.2,1),top .5s cubic-bezier(.4,0,.2,1),width .5s cubic-bezier(.4,0,.2,1),height .5s cubic-bezier(.4,0,.2,1)';
+        t.el.style.left=t.nl+'px';t.el.style.top=t.nt+'px';t.el.style.width=t.nw+'px';t.el.style.height=t.nh+'px';t.el.style.zIndex='';
+      } else {
+        t.el.style.transition='transform .5s cubic-bezier(.4,0,.2,1),opacity .5s cubic-bezier(.4,0,.2,1)';
+        t.el.style.transform='translate(0,0) scale(1)';t.el.style.opacity='1';
+      }
+    });
+    setTimeout(function(){isOpen=false;active=null;},500);
+  },400);
+}
+
+build();
+document.getElementById('closeBtn').addEventListener('click',close);
+window.addEventListener('resize',function(){if(!isOpen)layout();});
+</script>
