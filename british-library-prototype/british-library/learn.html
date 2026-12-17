@@ -25,13 +25,15 @@ a[href$=".html"]:not(.card):not(.tile){outline:2px dashed #77756f;outline-offset
 <div id="app"></div>
 <nav class="proto-switch" aria-label="Prototype pages">
 <style>
-.proto-switch{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:#171433;color:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:500 14px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif}
+.proto-switch{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:#171433;color:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:500 14px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;max-width:calc(100vw - 32px);box-sizing:border-box}
 .proto-switch label{white-space:nowrap}
 .proto-switch select{font:500 14px system-ui,-apple-system,'Segoe UI',sans-serif;padding:8px 10px;border-radius:10px;border:0;background:#fff;color:#171433;width:auto;max-width:min(340px,60vw);cursor:pointer}
 .proto-switch select:focus{outline:3px solid #ffef99;outline-offset:2px}
 @media print{.proto-switch{display:none}}
 </style>
-<label for="proto-page">Prototype page</label>
+<label for="proto-version">Wireframes</label>
+<select id="proto-version" onchange="location.href=this.value"><option value="learn.html" selected>Version 1</option><option value="v2-learn.html">Version 2</option></select>
+<label for="proto-page">Page</label>
 <select id="proto-page" onchange="location.href=this.value"><option value="index.html">1. Discover</option><option value="literature.html">2. Pillar: Literature</option><option value="gothic-literature.html">3. Theme: Gothic literature</option><option value="jane-eyre.html">4. Canonical: Jane Eyre (work)</option><option value="charlotte-bronte.html">4.1 Canonical: Charlotte Brontë (person)</option><option value="jane-eyre-manuscript.html">4.2 Canonical: Jane Eyre manuscript (item)</option><option value="article-the-romantics.html">5. Article: The Romantics</option><option value="blog-humfrey-wanley-at-300.html">6. Blog: Humfrey Wanley at 300</option><option value="learn.html" selected>8. Learn landing page</option></select>
 </nav>
 <script src="morphdom-umd.min.js"></script>
