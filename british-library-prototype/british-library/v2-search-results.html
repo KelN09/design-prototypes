@@ -48,7 +48,7 @@ window.__render=function(V,r){var o="",S=V;function g(s,p){var v=s;p.split(".").
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { f: 0 }; }
   renderVals() {
-    const names = ['All (38)', 'Stories and articles (17)', 'Collection items (9)', 'Themes (5)', 'Learning resources (4)', 'Events (3)'];
+    const names = ['All (38)', 'Collection items (9)', 'Articles (17)', 'Blog (5)', 'Events (3)', 'Learning resources (4)'];
     const on = this.state.f;
     return { filters: names.map((n, k) => ({ name: n, pressed: k === on ? 'true' : 'false', bg: k === on ? '#28261b' : '#e8e6dc', fg: k === on ? '#fffbfb' : '#28261b', border: k === on ? '#28261b' : '#d4d0c3', pick: () => this.setState({ f: k }) })) };
   }
