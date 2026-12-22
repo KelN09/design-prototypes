@@ -1,0 +1,241 @@
+/* ==========================================================================
+   Electoral Commission — Colours & Type
+   Core foundations: brand colour palette + typographic scale.
+   Pair with fig-tokens.css (raw Figma variables) via styles.css.
+   ========================================================================== */
+
+/* ----- Webfont -------------------------------------------------------------
+   Brand face is Swiss 721 BT. Licensed .ttf files live in /fonts and are
+   declared below. Arimo (Helvetica-compatible) remains in the stack as a
+   loading/runtime fallback.                                                  */
+
+@font-face {
+  font-family: "Swiss721 BT";
+  src: url("fonts/Swiss721BT-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Swiss721 BT";
+  src: url("fonts/Swiss721BT-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Swiss721 BT";
+  src: url("fonts/Swiss721BT-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Swiss721 BT";
+  src: url("fonts/Swiss721BT-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Swiss721 BT";
+  src: url("fonts/Swiss721BT-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ----- Modern Era ----------------------------------------------------------
+   Body + heading face referenced by the raw Figma tokens (--body-font,
+   --heading-font = "Modern Era"). Licensed .otf files live in /fonts.        */
+@font-face {
+  font-family: "Modern Era";
+  src: url("fonts/ModernEra-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Modern Era";
+  src: url("fonts/ModernEra-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Modern Era";
+  src: url("fonts/ModernEra-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Modern Era";
+  src: url("fonts/ModernEra-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ----- Figma weight-name families ------------------------------------------
+   The raw Figma tokens (--font-weight-light/-medium/-regular) reference the
+   weight *name* as a family ("Light" / "Medium" / "Regular"). These are the
+   Swiss 721 BT weights; wired here from the uploaded files so the tokens
+   resolve to a real face rather than a fallback.                             */
+@font-face {
+  font-family: "Light";
+  src: url("fonts/Swiss721BT-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Regular";
+  src: url("fonts/Swiss721BT-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Medium";
+  src: url("fonts/Swiss721BT-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Brand colour palette ---- */
+
+  /* Primary blues */
+  --ec-dark-blue:    #003057; /* primary — text, header/footer bands, buttons */
+  --ec-medium-blue:  #007292; /* links hover / pressed, secondary accents     */
+  --ec-light-blue:   #25B2D3; /* bright accent — underlines, arrows, search   */
+  --ec-cyan:         #02A1C8; /* search button / interactive cyan             */
+  --ec-lighter-blue: #E5F4F8; /* pale tint — section + card backgrounds       */
+  --ec-pale-blue:    #F4FBFD; /* near-white blue tint — hover card fill       */
+
+  /* "Mature" secondary palette — category + illustration accents */
+  --ec-mature-pink:   #A91255;
+  --ec-light-pink:    #FEC2DB; /* Voter ID promo band                         */
+  --ec-mature-orange: #C55423;
+  --ec-mature-yellow: #897616;
+  --ec-mature-green:  #5E7912;
+  --ec-mature-purple: #705191;
+  --ec-brown:         #2B220A;
+
+  /* Neutrals */
+  --ec-black: #000000;
+  --ec-white: #FFFFFF;
+  --ec-grey:  #979797; /* borders, disabled, captions */
+  --ec-grey-light: #D8D8D8;
+
+  /* ---- Semantic roles ---- */
+  --color-bg:           var(--ec-white);
+  --color-bg-alt:       var(--ec-lighter-blue);
+  --color-bg-invert:    var(--ec-dark-blue);
+  --color-fg:           var(--ec-dark-blue);   /* default text */
+  --color-fg-invert:    var(--ec-white);       /* text on dark */
+  --color-fg-muted:     #4B6275;               /* secondary text on light */
+  --color-link:         var(--ec-dark-blue);
+  --color-link-hover:   var(--ec-medium-blue);
+  --color-accent:       var(--ec-light-blue);  /* underlines, arrows */
+  --color-border:       var(--ec-grey);
+  --color-border-card:  var(--ec-light-blue);
+  --color-focus:        #FFBF47;               /* GOV.UK-style focus yellow */
+
+  /* ---- Typography ---- */
+  --font-sans: "Swiss721 BT", "Helvetica Neue", Arimo, Helvetica, Arial, sans-serif;
+  --font-body: var(--font-sans);
+  --font-head: var(--font-sans);
+
+  --fw-regular: 400; /* @kind font */
+  --fw-medium:  500; /* @kind font */
+  --fw-bold:    700; /* @kind font */
+
+  /* Desktop (≥1440) type scale — size / line-height, all Bold for headings */
+  --h1-size: 50px;  --h1-lh: 60px;
+  --h2-size: 36px;  --h2-lh: 44px;
+  --h3-size: 26px;  --h3-lh: 34px;
+  --h4-size: 22px;  --h4-lh: 30px;
+  --h5-size: 20px;  --h5-lh: 28px;
+  --body-lg-size: 18px; --body-lg-lh: 28px;  /* default desktop body */
+  --body-size:    16px; --body-lh:    24px;
+  --small-size:   14px; --small-lh:   20px;
+
+  /* ---- Spacing scale (px) ---- */
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs:  12px;
+  --space-s:   16px;
+  --space-m:   24px;
+  --space-l:   32px;
+  --space-xl:  48px;
+  --space-2xl: 64px;
+  --space-3xl: 80px;
+  --space-4xl: 120px;
+
+  /* ---- Radii / borders / shadow ---- */
+  --radius-none: 0px;     /* EC is overwhelmingly square-cornered */
+  --radius-pill: 999px;   /* nav dropdown pills + circular badges */
+  --border-hairline: 1px solid var(--color-border-card);
+  --border-rule: 2px solid var(--ec-dark-blue);
+  --shadow-note: 0 8px 18px rgba(0,0,0,0.18); /* sticky-note / lifted card */
+  --shadow-card: 0 2px 6px rgba(0,48,87,0.08);
+}
+
+/* Responsive: smaller scale below 768px (mobile/tablet defaults) */
+@media (max-width: 768px) {
+  :root {
+    --h1-size: 32px; --h1-lh: 40px;
+    --h2-size: 26px; --h2-lh: 34px;
+    --h3-size: 22px; --h3-lh: 30px;
+    --h4-size: 18px; --h4-lh: 24px;
+    --body-lg-size: 16px; --body-lg-lh: 24px;
+  }
+}
+
+/* ==========================================================================
+   Base element styling — apply by adding class "ec" to a root container,
+   or rely on these resets when building full pages.
+   ========================================================================== */
+
+.ec, .ec * { box-sizing: border-box; }
+
+.ec {
+  font-family: var(--font-body);
+  font-size: var(--body-lg-size);
+  line-height: var(--body-lg-lh);
+  color: var(--color-fg);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ec h1, .ec .h1 { font: var(--fw-bold) var(--h1-size)/var(--h1-lh) var(--font-head); margin: 0; }
+.ec h2, .ec .h2 { font: var(--fw-bold) var(--h2-size)/var(--h2-lh) var(--font-head); margin: 0; }
+.ec h3, .ec .h3 { font: var(--fw-bold) var(--h3-size)/var(--h3-lh) var(--font-head); margin: 0; }
+.ec h4, .ec .h4 { font: var(--fw-bold) var(--h4-size)/var(--h4-lh) var(--font-head); margin: 0; }
+.ec p  { margin: 0 0 var(--space-s); }
+.ec .body-lg { font-size: var(--body-lg-size); line-height: var(--body-lg-lh); }
+.ec .body    { font-size: var(--body-size);    line-height: var(--body-lh); }
+.ec .small   { font-size: var(--small-size);   line-height: var(--small-lh); }
+
+.ec a { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; }
+.ec a:hover { color: var(--color-link-hover); }
+
+/* Footer animated underline — full at rest, retracts left (disappears right→left) on hover */
+.ec .ec-fu { position: relative; display: inline-block; }
+.ec .ec-fu::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 2px; background: var(--ec-light-blue); transform-origin: left; transition: transform .28s ease; }
+.ec footer a:hover .ec-fu::after { transform: scaleX(0); }
+
+/* Breadcrumb reverse underline — full at rest, retracts right→left on hover.
+   Bar uses currentColor so it matches the crumb's text colour (white on pink heroes, blue on white). */
+.ec .ec-crumb { position: relative; display: inline-block; text-decoration: none; }
+.ec a.ec-crumb, .ec a.ec-crumb:hover { text-decoration: none; }
+.ec .ec-crumb::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: currentColor; transform-origin: left; transition: transform .28s ease; }
+.ec .ec-crumb:hover::after { transform: scaleX(0); }
+
+/* Grow-out underline — left→right on whole-card (anchor) hover. Used by teasers + key resources.
+   Uses an animated background gradient so the underline is drawn under EACH wrapped line. */
+.ec .ec-grow-uline { background-image: linear-gradient(var(--ec-dark-blue), var(--ec-dark-blue)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 2px; transition: background-size .25s ease; }
+.ec a:hover .ec-grow-uline { background-size: 100% 2px; }

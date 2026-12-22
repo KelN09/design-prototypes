@@ -1,157 +1,151 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Prototype</title>
-<script src="./support.js"></script>
-<link rel="stylesheet" href="ds/electoral-commission/styles.css">
-<link rel="stylesheet" href="ec-site.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design prototypes</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f3;
+      color: #1a1a18;
+      padding: 2rem 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #e0dfd7;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    header p {
+      font-size: 14px;
+      color: #6b6b67;
+      margin-top: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e0dfd7;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      transition: border-color 0.15s;
+    }
+
+    .card:hover { border-color: #b0afa8; }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .tag-ui   { background: #dbeafe; color: #1e40af; }
+    .tag-flow { background: #dcfce7; color: #166534; }
+    .tag-data { background: #fef9c3; color: #854d0e; }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #6b6b67;
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e0dfd7;
+    }
+
+    .card-footer span { font-size: 12px; color: #9b9b97; }
+
+    .card-footer a {
+      font-size: 13px;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .card-footer a:hover { text-decoration: underline; }
+  </style>
 </head>
 <body>
-<x-dc>
-<helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&amp;display=swap">
-<style>
-body{margin:0}
 
-  
-  
-  *{ box-sizing:border-box; }
+  <header>
+    <h1>Design prototypes</h1>
+    <p>Work in progress &mdash; internal use only</p>
+  </header>
 
-  /* ---- top toolbar ---- */
-  .ws-bar{
-    flex:0 0 auto; display:flex; align-items:center; gap:24px;
-    height:56px; padding:0 22px;
-    background:#EDF0F2; border-bottom:1px solid var(--ec-grey-light);
-  }
-  .ws-brand{
-    display:flex; align-items:center; gap:10px;
-    font-size:11px; font-weight:700; letter-spacing:.13em; text-transform:uppercase;
-    color:var(--ec-dark-blue); white-space:nowrap;
-  }
-  .ws-brand .ws-dot{ width:9px; height:9px; border-radius:50%; background:var(--ec-light-blue); flex:0 0 auto; }
-  .ws-divider{ width:1px; height:24px; background:var(--ec-grey-light); flex:0 0 auto; }
+  <div class="grid">
 
-  .ws-group{ display:flex; align-items:center; gap:14px; min-width:0; flex:1 1 auto; }
-  .ws-label{
-    font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase;
-    color:var(--ec-dark-blue); opacity:.6; white-space:nowrap; flex:0 0 auto;
-  }
-  .ws-toggles{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0; }
+    <div class="card">
+      <span class="tag tag-ui">UI</span>
+      <h3>Electoral guidance</h3>
+      <p>Standalone electoral guidance prototype (original version)</p>
+      <div class="card-footer">
+        <span>Updated 10 Jun</span>
+        <a href="electoral-guidance.html">Open &rarr;</a>
+      </div>
+    </div>
 
-  /* dropdown control for the journey toggle */
-  .ws-select-wrap{ display:block; position:relative; min-width:0; flex:0 1 280px; max-width:280px; }
-  .ws-select{
-    appearance:none; -webkit-appearance:none; font-family:inherit;
-    font-size:14px; line-height:1; font-weight:500; width:100%;
-    padding:10px 38px 10px 16px; border-radius:999px; cursor:pointer;
-    background:var(--ec-dark-blue); color:#fff; border:1px solid var(--ec-dark-blue);
-    transition:background-color .15s ease, border-color .15s ease;
-  }
-  .ws-select:hover{ background:var(--ec-medium-blue); border-color:var(--ec-medium-blue); }
-  .ws-select:focus-visible{ outline:3px solid var(--color-focus); outline-offset:2px; }
-  .ws-select-wrap::after{
-    content:""; position:absolute; right:16px; top:50%; width:9px; height:9px;
-    border-right:2px solid #fff; border-bottom:2px solid #fff;
-    transform:translateY(-70%) rotate(45deg); pointer-events:none;
-  }
-  .ws-pill{
-    appearance:none; font-family:inherit; font-size:14px; line-height:1; font-weight:500;
-    padding:9px 17px; border-radius:999px; cursor:pointer; white-space:nowrap;
-    background:#fff; color:var(--ec-dark-blue); border:1px solid var(--ec-grey-light);
-    transition:background-color .15s ease, color .15s ease, border-color .15s ease;
-  }
-  .ws-pill:hover{ background:var(--ec-lighter-blue); border-color:var(--ec-light-blue); }
-  .ws-pill.is-active{ background:var(--ec-dark-blue); color:#fff; border-color:var(--ec-dark-blue); }
-  .ws-pill.is-active:hover{ background:var(--ec-medium-blue); border-color:var(--ec-medium-blue); }
-  .ws-pill:focus-visible{ outline:3px solid var(--color-focus); outline-offset:2px; }
+    <div class="card">
+      <span class="tag tag-flow">Flow</span>
+      <h3>LR Foundation hero tiles</h3>
+      <p>Interactive hero tile grid with story panel overlay</p>
+      <div class="card-footer">
+        <span>Updated 10 Jun</span>
+        <a href="lr_foundation_hero_tiles.html">Open &rarr;</a>
+      </div>
+    </div>
 
-  /* ---- page sub-bar ---- */
-  .ws-sub{
-    flex:0 0 auto; display:flex; align-items:center; gap:14px;
-    min-height:52px; padding:9px 22px;
-    background:#F4F6F7; border-bottom:1px solid var(--ec-grey-light);
-  }
-  .ws-pages{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0; }
-  .ws-page{
-    appearance:none; font-family:inherit; font-size:13px; line-height:1; font-weight:500;
-    padding:8px 15px; border-radius:999px; cursor:pointer; white-space:nowrap;
-    background:#fff; color:var(--ec-dark-blue); border:1px solid var(--ec-grey-light);
-    transition:background-color .15s ease, color .15s ease, border-color .15s ease;
-  }
-  .ws-page:hover{ background:var(--ec-lighter-blue); border-color:var(--ec-light-blue); }
-  .ws-page.is-active{ background:var(--ec-dark-blue); color:#fff; border-color:var(--ec-dark-blue); }
-  .ws-page.is-active:hover{ background:var(--ec-medium-blue); border-color:var(--ec-medium-blue); }
-  .ws-page:focus-visible{ outline:3px solid var(--color-focus); outline-offset:2px; }
-  .ws-shared-sep{ width:1px; height:22px; background:var(--ec-grey-light); flex:0 0 auto; }
-  .ws-empty{ font-size:13px; font-weight:500; font-style:italic; color:var(--ec-dark-blue); opacity:.5; white-space:nowrap; }
+    <div class="card">
+      <span class="tag tag-ui">UI</span>
+      <h3>Elections in your area &ndash; LS16 7PT</h3>
+      <p>Personalised candidate info prototype, working version</p>
+      <div class="card-footer">
+        <span>Updated 24 Jul</span>
+        <a href="elections-in-your-area.html">Open &rarr;</a>
+      </div>
+    </div>
 
-  .ws-spacer{ flex:1 1 auto; }
-  .ws-open{
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:13px; font-weight:500; color:var(--ec-dark-blue); text-decoration:none; white-space:nowrap;
-    padding:8px 4px;
-  }
-  .ws-open .ws-open-txt{ position:relative; }
-  .ws-open .ws-open-txt::after{ content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px; background:var(--ec-medium-blue); transform:scaleX(0); transform-origin:left; transition:transform .2s ease; }
-  .ws-open:hover{ color:var(--ec-medium-blue); }
-  .ws-open:hover .ws-open-txt::after{ transform:scaleX(1); }
+    <div class="card">
+      <span class="tag tag-ui">UI</span>
+      <h3>Electoral guidance &ndash; updated journeys</h3>
+      <p>Guidance journeys prototype with all review changes applied, including document search</p>
+      <div class="card-footer">
+        <span>Updated 22 Dec</span>
+        <a href="electoral-guidance-updated/">Open &rarr;</a>
+      </div>
+    </div>
 
-  
-.ws-root{font-family:var(--font-sans);color:var(--ec-dark-blue);background:#DBE0E3;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100vh;min-height:640px;overflow:hidden}
-.ws-root *{box-sizing:border-box}
-.ws-stage{flex:1 1 auto;min-height:0;padding:20px;display:flex}
-.ws-frame{flex:1 1 auto;min-width:0;background:#fff;border-radius:5px;overflow:auto;box-shadow:0 8px 30px rgba(0,48,87,.16)}
-@media (max-width:760px){.ws-bar{height:auto;flex-wrap:wrap;gap:12px 18px;padding:12px 16px}.ws-brand,.ws-divider,.ws-spacer{display:none}.ws-sub{padding:9px 16px}.ws-select-wrap{flex:1 1 auto;max-width:none}.ws-stage{padding:8px}}
+    <!-- To add more prototypes, copy a .card block above and update the details -->
 
-</style>
-</helmet>
-<div class="ws-root">
-<div class="ws-bar"><div class="ws-brand"><span class="ws-dot"></span>Electoral Commission · Prototype</div><div class="ws-divider"></div>
-<div class="ws-group"><label class="ws-label" for="{{uid}}-role">Guidance journey</label><div class="ws-select-wrap"><select class="ws-select" id="{{uid}}-role" value="{{roleValue}}" onChange="{{pickRole}}"><sc-for list="{{roleOptions}}" as="r" hint-placeholder-count="5"><option value="{{r.value}}">{{r.role}}</option></sc-for></select></div></div>
-<div class="ws-spacer"></div>
-<a class="ws-open" href="{{file}}" title="Open this page as its own artboard"><span class="ws-open-txt">Open page</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 2H2v12h12v-4"></path><path d="M9 2h5v5M14 2l-7 7"></path></svg></a></div>
-<div class="ws-sub"><div class="ws-pages"><sc-for list="{{pills}}" as="p" hint-placeholder-count="6"><button type="button" class="{{p.cls}}" aria-pressed="{{p.active}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div></div>
-<div class="ws-stage"><div class="ws-frame" id="{{uid}}-scroll"><sc-if value="{{show.Homepage}}" hint-placeholder-val="{{ true }}"><dc-import name="Homepage" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.Main}}" hint-placeholder-val="{{ false }}"><dc-import name="Main" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.GuidanceFiltering}}" hint-placeholder-val="{{ false }}"><dc-import name="GuidanceFiltering" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.GuidanceSearchResults}}" hint-placeholder-val="{{ false }}"><dc-import name="GuidanceSearchResults" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.ElectoralAdministrator}}" hint-placeholder-val="{{ false }}"><dc-import name="ElectoralAdministrator" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.ElectoralAdministratorScotland}}" hint-placeholder-val="{{ false }}"><dc-import name="ElectoralAdministratorScotland" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.CandidatesAndAgents}}" hint-placeholder-val="{{ false }}"><dc-import name="CandidatesAndAgents" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.Campaigner}}" hint-placeholder-val="{{ false }}"><dc-import name="Campaigner" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.PoliticalParty}}" hint-placeholder-val="{{ false }}"><dc-import name="PoliticalParty" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.GuidanceBook}}" hint-placeholder-val="{{ false }}"><dc-import name="GuidanceBook" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.ReturningOfficer}}" hint-placeholder-val="{{ false }}"><dc-import name="ReturningOfficer" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.PlanningForTheElection}}" hint-placeholder-val="{{ false }}"><dc-import name="PlanningForTheElection" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.GuidanceBook2}}" hint-placeholder-val="{{ false }}"><dc-import name="GuidanceBook2" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.EroRole}}" hint-placeholder-val="{{ false }}"><dc-import name="EroRole" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.EligibilityToRegister}}" hint-placeholder-val="{{ false }}"><dc-import name="EligibilityToRegister" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.CandidateGuidance}}" hint-placeholder-val="{{ false }}"><dc-import name="CandidateGuidance" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.StandingAsACandidate}}" hint-placeholder-val="{{ false }}"><dc-import name="StandingAsACandidate" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.Hustings}}" hint-placeholder-val="{{ false }}"><dc-import name="Hustings" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if><sc-if value="{{show.HustingsNonSelective}}" hint-placeholder-val="{{ false }}"><dc-import name="HustingsNonSelective" navigate="{{go}}" hint-size="100%,2400px"></dc-import></sc-if></div></div>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
-class Component extends DCLogic {
-  static CFG = {"shared": [{"label": "Home", "file": "Homepage.dc.html"}, {"label": "Our guidance", "file": "Main.dc.html"}], "roles": [{"role": "Electoral Administrator (England)", "pages": [{"label": "Electoral administrator", "file": "ElectoralAdministrator.dc.html"}, {"label": "Guidance book", "file": "GuidanceBook.dc.html"}, {"label": "Returning Officer", "file": "ReturningOfficer.dc.html"}, {"label": "Planning for the election", "file": "PlanningForTheElection.dc.html"}]}, {"role": "Electoral Administrator (Scotland)", "pages": [{"label": "Electoral administrator", "file": "ElectoralAdministratorScotland.dc.html"}, {"label": "Guidance book 2", "file": "GuidanceBook2.dc.html"}, {"label": "Your role", "file": "EroRole.dc.html"}, {"label": "Eligibility", "file": "EligibilityToRegister.dc.html"}]}, {"role": "Candidates and agents", "pages": [{"label": "Candidates and Agents", "file": "CandidatesAndAgents.dc.html"}, {"label": "Candidate guidance", "file": "CandidateGuidance.dc.html"}, {"label": "Standing as a Candidate", "file": "StandingAsACandidate.dc.html"}]}, {"role": "Political Parties", "pages": [{"label": "Political party", "file": "PoliticalParty.dc.html"}, {"label": "Guidance book", "file": "Hustings.dc.html"}, {"label": "Hustings", "file": "HustingsNonSelective.dc.html"}]}, {"role": "Campaigner", "pages": [{"label": "Campaigner", "file": "Campaigner.dc.html"}, {"label": "Guidance book", "file": "Hustings.dc.html"}, {"label": "Hustings", "file": "HustingsNonSelective.dc.html"}]}]};
-  static PAGES = ["Homepage", "Main", "GuidanceFiltering", "GuidanceSearchResults", "ElectoralAdministrator", "ElectoralAdministratorScotland", "CandidatesAndAgents", "Campaigner", "PoliticalParty", "GuidanceBook", "ReturningOfficer", "PlanningForTheElection", "GuidanceBook2", "EroRole", "EligibilityToRegister", "CandidateGuidance", "StandingAsACandidate", "Hustings", "HustingsNonSelective"];
-  uid = 'ws' + Math.random().toString(36).slice(2, 8);
-  state = (() => {
-    let role = 0, file = null;
-    try { const r = parseInt(localStorage.getItem('ec-canvas-role'), 10); if (r >= 0 && r < Component.CFG.roles.length) role = r; } catch (e) {}
-    try { const f = localStorage.getItem('ec-canvas-page'); if (f && Component.PAGES.includes(f.replace('.dc.html', ''))) file = f; } catch (e) {}
-    return { role, file: file || Component.CFG.roles[role].pages[0].file };
-  })();
-  roleOf(file) { return Component.CFG.roles.findIndex((r) => r.pages.some((p) => p.file === file)); }
-  go(file, forceRole) {
-    const owner = this.roleOf(file);
-    const role = forceRole != null ? forceRole : owner >= 0 && !Component.CFG.roles[this.state.role].pages.some((p) => p.file === file) ? owner : this.state.role;
-    this.setState({ file, role });
-    try { localStorage.setItem('ec-canvas-page', file); localStorage.setItem('ec-canvas-role', String(role)); } catch (e) {}
-  }
-  componentDidUpdate() {
-    if (this.lastFile !== this.state.file) {
-      if (this.lastFile !== undefined) { const el = document.getElementById(this.uid + '-scroll'); if (el) el.scrollTop = 0; }
-      this.lastFile = this.state.file;
-    }
-  }
-  renderVals() {
-    const C = Component.CFG, s = this.state;
-    const show = {}; Component.PAGES.forEach((p) => { show[p] = s.file === p + '.dc.html'; });
-    const list = [...C.shared, ...C.roles[s.role].pages];
-    return {
-      uid: this.uid, file: s.file, show, go: (f) => this.go(f),
-      roleValue: String(s.role),
-      roleOptions: C.roles.map((r, i) => ({ value: String(i), role: r.role })),
-      pickRole: (e) => { const i = parseInt(e.target.value, 10); this.go(C.shared[0].file, i); },
-      pills: list.map((p) => ({ label: p.label, active: p.file === s.file, cls: 'ws-page' + (p.file === s.file ? ' is-active' : ''), pick: () => this.go(p.file) })),
-    };
-  }
-}
-</script>
+  </div>
+
 </body>
 </html>

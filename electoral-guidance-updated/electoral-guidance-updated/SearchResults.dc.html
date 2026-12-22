@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search results</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/electoral-commission/styles.css">
+<link rel="stylesheet" href="ec-site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ec">
+<section class="wrap" style="margin-top: 54px; margin-bottom: {{bottomGap}}px;">
+<div class="sr-head"><div class="sr-count">{{countText}}<sc-if value="{{hasStrong}}" hint-placeholder-val="{{ true }}"> for <strong>{{countStrong}}</strong></sc-if></div>
+<sc-if value="{{showSort}}" hint-placeholder-val="{{ true }}"><div class="sr-sort" id="{{uid}}"><button type="button" class="sr-sort-btn" aria-expanded="{{sortOpen}}" onClick="{{toggleSort}}">Sort<span class="sr-sort-chev"><svg width="12" height="7.199999999999999" viewBox="0 0 10 6" fill="none" aria-hidden="true" style="transform: rotate(0deg);"><path d="M1 1l4 4 4-4" stroke="#fff" stroke-width="2"></path></svg></span></button>
+<sc-if value="{{sortOpen}}" hint-placeholder-val="{{ false }}"><ul class="sr-sort-menu" role="listbox" aria-label="Sort results"><sc-for list="{{sortItems}}" as="s" hint-placeholder-count="4"><li role="option" aria-selected="{{s.sel}}" class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</li></sc-for></ul></sc-if></div></sc-if></div>
+<sc-if value="{{showList}}" hint-placeholder-val="{{ true }}"><div class="sr-list"><sc-for list="{{items}}" as="r" hint-placeholder-count="5"><article class="sr-item"><div class="sr-titlerow"><a href="{{r.href}}" class="sr-title" onClick="{{r.go}}"><svg class="sr-book" width="24" height="21" viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M24.5391 2.73828L27.3086 2.0459V21.1025L26.8994 21.1787L14.1543 23.5254V23.71L13.6543 23.6182L13.1543 23.71V23.5254L0.40918 21.1787L0 21.1025V2.0459L2.76953 2.73828V0L3.36719 0.120117L13.6543 2.17676L23.9414 0.120117L24.5391 0V2.73828ZM1 20.2695L13.1543 22.5088V21.0967L3.17188 19.1006L2.76953 19.0205V3.76953L1 3.32715V20.2695ZM24.5391 3.76953V19.0205L24.1367 19.1006L14.1543 21.0967V22.5088L26.3086 20.2695V3.32715L24.5391 3.76953ZM3.76953 18.2002L13.1543 20.0771V3.09668L3.76953 1.21973V18.2002ZM14.1543 3.09668V20.0771L23.5391 18.2002V1.21973L14.1543 3.09668Z" fill="#003057"></path></svg><h3>{{r.title}}</h3></a><sc-if value="{{r.hasUpdated}}" hint-placeholder-val="{{ true }}"><div class="sr-updated"><strong>Last updated:</strong> {{r.updated}}</div></sc-if></div><div class="sr-crumb"><sc-for list="{{r.trail}}" as="t" hint-placeholder-count="3"><sc-if value="{{t.sep}}" hint-placeholder-val="{{ true }}"><span class="sr-sep" aria-hidden="true"><svg width="4" height="8" viewBox="0 0 7 10" fill="#A91255"><path d="M0 0l7 5-7 5z"></path></svg></span></sc-if><span>{{t.label}}</span></sc-for></div><div class="sr-tags"><sc-for list="{{r.tags}}" as="g" hint-placeholder-count="2"><span class="sr-tag">{{g}}</span></sc-for></div></article></sc-for></div>
+<sc-if value="{{showPager}}" hint-placeholder-val="{{ true }}"><nav class="sr-pager" aria-label="Search results pages"><button type="button" class="sr-pg-arrow" disabled="{{prevDisabled}}" onClick="{{prev}}" aria-label="Previous page"><svg width="12" height="7.199999999999999" viewBox="0 0 10 6" fill="none" aria-hidden="true" style="transform: rotate(90deg);"><path d="M1 1l4 4 4-4" stroke="#003057" stroke-width="2"></path></svg></button><sc-for list="{{pageItems}}" as="pg" hint-placeholder-count="2"><button type="button" class="{{pg.cls}}" aria-current="{{pg.current}}" onClick="{{pg.pick}}">{{pg.n}}</button></sc-for><button type="button" class="sr-pg-arrow" disabled="{{nextDisabled}}" onClick="{{next}}" aria-label="Next page"><svg width="12" height="7.199999999999999" viewBox="0 0 10 6" fill="none" aria-hidden="true" style="transform: rotate(-90deg);"><path d="M1 1l4 4 4-4" stroke="#003057" stroke-width="2"></path></svg></button></nav></sc-if></sc-if>
+<sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}"><div class="sr-empty"><h3>We couldn’t find any guidance for those filters</h3><p>Try removing one of your filters or broadening your search term — for example, search for a topic, an election type, or your role.</p><button type="button" class="ec-hbtn-dark" onClick="{{clearAll}}" style="display: inline-flex; align-items: center; gap: 16px; border: 0px; font-family: inherit; font-weight: 500; font-size: 16px; line-height: 28px; padding: 13px 18px; cursor: pointer; text-decoration: none; transition: background 0.15s;">Clear all filters<svg width="34" height="12" viewBox="0 0 34 12" fill="none" aria-hidden="true"><path d="M0 6h31M27 1l5 5-5 5" stroke="#fff" stroke-width="2"></path></svg></button></div></sc-if>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"items": {"editor": null}, "countText": {"editor": null}, "countStrong": {"editor": null}, "showSort": {"editor": "boolean", "default": true}, "sort": {"editor": null}, "onSort": {"editor": null}, "page": {"editor": null}, "pageCount": {"editor": null}, "onPage": {"editor": null}, "showEmpty": {"editor": "boolean", "default": false}, "onClear": {"editor": null}, "bottomGap": {"editor": null}, "navigate": {"editor": null}, "$preview": {"width": 1400, "height": 420}}'>
+class Component extends DCLogic {
+  state = { sortOpen: false, localPage: 1, localSort: 'Most relevant' };
+  uid = 'sr' + Math.random().toString(36).slice(2, 8);
+  componentDidMount() {
+    this.onDown = (e) => {
+      if (!this.state.sortOpen) return;
+      const el = document.getElementById(this.uid);
+      if (el && !el.contains(e.target)) this.setState({ sortOpen: false });
+    };
+    document.addEventListener('mousedown', this.onDown);
+  }
+  componentWillUnmount() { document.removeEventListener('mousedown', this.onDown); }
+  go(e, file) {
+    const n = this.props.navigate;
+    if (n) { if (e && e.preventDefault) e.preventDefault(); n(file); }
+  }
+  noop(e) { if (e && e.preventDefault) e.preventDefault(); }
+  renderVals() {
+    const p = this.props;
+    const items = p.items ?? [{ title: 'Guidance for Returning Officers administering Local Government Elections in England', updated: '10 February 2024', trail: ['Home', 'Electoral guidance', 'Electoral administrator'], tags: ['Electoral administrator', 'England'] }];
+    // Page and sort are owned by the page when it passes them; otherwise they are kept here.
+    const page = p.page ?? this.state.localPage;
+    const setPage = (n) => (p.onPage ? p.onPage(n) : this.setState({ localPage: n }));
+    const sort = p.sort ?? this.state.localSort;
+    const setSort = (o) => (p.onSort ? p.onSort(o) : this.setState({ localSort: o }));
+    const pageCount = p.pageCount ?? 1;
+    const opts = p.sortOptions ?? ['Most relevant', 'Title (A\u2013Z)', 'Title (Z\u2013A)', 'Recently updated'];
+    const showEmpty = !!p.showEmpty;
+    return {
+      uid: this.uid, bottomGap: p.bottomGap ?? 0,
+      countText: p.countText ?? 'Showing 1 - 1 of 1 result', countStrong: p.countStrong ?? '', hasStrong: !!(p.countStrong),
+      showSort: p.showSort ?? true, sortOpen: this.state.sortOpen,
+      toggleSort: () => this.setState({ sortOpen: !this.state.sortOpen }),
+      sortItems: opts.map((o) => ({ label: o, sel: o === sort, cls: 'sr-sort-opt' + (o === sort ? ' is-sel' : ''),
+        pick: () => { setSort(o); this.setState({ sortOpen: false }); } })),
+      showList: !showEmpty, showEmpty, clearAll: () => p.onClear && p.onClear(),
+      items: items.map((r) => ({
+        title: r.title, updated: r.updated || '', hasUpdated: !!r.updated,
+        href: r.file || '#',
+        go: (e) => (r.file ? this.go(e, r.file) : this.noop(e)),
+        trail: (r.trail || []).map((t, i) => ({ label: t, sep: i > 0 })),
+        tags: r.tags || [],
+      })),
+      showPager: pageCount > 1,
+      prevDisabled: page === 1, nextDisabled: page === pageCount,
+      prev: () => setPage(Math.max(1, page - 1)), next: () => setPage(Math.min(pageCount, page + 1)),
+      pageItems: Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => ({ n, cls: 'sr-pg-num' + (n === page ? ' is-active' : ''),
+        current: n === page ? 'page' : undefined, pick: () => setPage(n) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

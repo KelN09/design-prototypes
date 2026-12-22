@@ -1,0 +1,9 @@
+/* ==========================================================================
+   Electoral Commission Design System — global stylesheet
+   Imports raw Figma tokens, typography styles, and the curated
+   colour/type foundations. Link this (plus the Arimo webfont) in any page.
+   ========================================================================== */
+
+@import "./fig-tokens.css";
+@import "./fig-typography.css";
+@import "./colors_and_type.css";
