@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Applied filters</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/electoral-commission/styles.css">
+<link rel="stylesheet" href="ec-site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div>
+<sc-if value="{{show}}" hint-placeholder-val="{{ true }}"><div class="gd-applied">
+<sc-if value="{{queryFirst}}" hint-placeholder-val="{{ false }}"><div class="gd-applied-group"><div class="gd-applied-label">{{queryLabel}}</div><div class="gd-chips"><button type="button" class="gd-chip" onClick="{{clearQuery}}" aria-label="Remove search term {{query}}"><svg class="gd-chip-x" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#fff" stroke-width="1.7"></path></svg>{{queryText}}</button></div></div></sc-if>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2"><div class="gd-applied-group"><div class="gd-applied-label">{{g.label}}</div><div class="gd-chips"><sc-for list="{{g.chips}}" as="c" hint-placeholder-count="2"><button type="button" class="gd-chip" onClick="{{c.remove}}" aria-label="{{c.aria}}"><svg class="gd-chip-x" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#fff" stroke-width="1.7"></path></svg>{{c.label}}</button></sc-for></div></div></sc-for>
+<sc-if value="{{queryLast}}" hint-placeholder-val="{{ false }}"><div class="gd-applied-group"><div class="gd-applied-label">{{queryLabel}}</div><div class="gd-chips"><button type="button" class="gd-chip" onClick="{{clearQuery}}" aria-label="Remove search term {{query}}"><svg class="gd-chip-x" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#fff" stroke-width="1.7"></path></svg>{{queryText}}</button></div></div></sc-if>
+</div>
+<div class="gd-clearrow"><button type="button" class="gd-clear" onClick="{{clearAll}}"><span class="gd-clear-txt">Clear all filters</span><span class="gd-clear-x"><svg width="10" height="10" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#fff" stroke-width="1.6"></path></svg></span></button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"groups": {"editor": null}, "query": {"editor": null}, "queryLabel": {"editor": "text", "default": "Search term"}, "queryQuoted": {"editor": "boolean", "default": true}, "queryFirst": {"editor": "boolean", "default": false}, "onRemove": {"editor": null}, "onClearQuery": {"editor": null}, "onClear": {"editor": null}, "$preview": {"width": 1300, "height": 200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const groups = (p.groups ?? [{ label: 'Location', items: ['England'] }]).filter((g) => g.items && g.items.length > 0);
+    const query = (p.query ?? '').trim();
+    const hasQuery = query.length > 0;
+    const quoted = p.queryQuoted ?? true;
+    return {
+      show: groups.length > 0 || hasQuery,
+      groups: groups.map((g) => ({ label: g.label, chips: g.items.map((it) => ({ label: it, aria: 'Remove filter ' + it,
+        remove: () => p.onRemove && p.onRemove(g.label, it) })) })),
+      query, queryText: quoted ? '\u201c' + query + '\u201d' : query,
+      queryLabel: p.queryLabel ?? 'Search term',
+      queryFirst: hasQuery && !!p.queryFirst, queryLast: hasQuery && !p.queryFirst,
+      clearQuery: () => p.onClearQuery && p.onClearQuery(),
+      clearAll: () => p.onClear && p.onClear(),
+    };
+  }
+}
+</script>
+</body>
+</html>

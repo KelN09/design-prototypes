@@ -1,0 +1,410 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --1280-1280-size-2xs: 10; /* @kind spacing */
+  --1280-1280-size-3xs: 5; /* @kind spacing */
+  --320min-min-size-2xs: 8; /* @kind spacing */
+  --320min-min-size-3xs: 4; /* @kind spacing */
+  --768-768-size-2xs: 9; /* @kind spacing */
+  --768-768-size-3xs: 5; /* @kind spacing */
+  --font-size-2xl-h4: 23;
+  --font-size-base-body: 16;
+  --font-size-l-h6: 18;
+  --font-size-s: 14;
+  --spacing-columns-12-2: 288;
+  --spacing-columns-4-2: 85;
+  --spacing-columns-8-2: 187;
+  --spacing-padding-viewport-width: 320;
+  --spacing-scale-2xl: 64;
+  --spacing-scale-2xs: 8;
+  --spacing-scale-3xs: 4;
+  --spacing-scale-l: 32;
+  --spacing-scale-m: 24;
+  --spacing-scale-s: 16;
+  --spacing-scale-xl: 48;
+}
+
+:root {
+  --font-family-body: "Swiss721 BT";
+  --font-family-caption: "Swiss721 BT";
+  --font-family-header: "Swiss721 BT";
+  --font-size-3xl-h4: 18;
+  --font-size-4xl-h3: 22;
+  --font-size-5xl-h2: 26;
+  --font-size-6xl-h1: 32;
+  --font-size-base: 16;
+  --font-size-medium: 14;
+  --font-weight-bold: "Bold";
+  --font-weight-light: "Light";
+  --font-weight-medium: "Medium";
+  --font-weight-regular: "Regular";
+  --spacing-column-layouts-12-12-10-10: var(--spacing-columns-12);
+  --spacing-column-layouts-12-12-3-3: var(--spacing-columns-12);
+  --spacing-column-layouts-12-12-4-4: var(--spacing-columns-12);
+  --spacing-column-layouts-12-12-6-6: var(--spacing-columns-12);
+  --spacing-column-layouts-12-12-8-8: var(--spacing-columns-12);
+  --spacing-column-layouts-12-4-4-4: var(--spacing-columns-12);
+  --spacing-column-layouts-12-5-5-5: var(--spacing-columns-12);
+  --spacing-column-layouts-12-6-3-3: var(--spacing-columns-12);
+  --spacing-column-layouts-12-6-4-4: var(--spacing-columns-12);
+  --spacing-column-layouts-12-6-6-6: var(--spacing-columns-12);
+  --spacing-column-layouts-12-7-7-7: var(--spacing-columns-12);
+  --spacing-column-layouts-12-8-8-8: var(--spacing-columns-12);
+  --spacing-column-layouts-3-3-2-2: var(--spacing-columns-3);
+  --spacing-column-layouts-50-50: var(--spacing-page-viewport-width);
+  --spacing-column-layouts-6-3-3-3: var(--spacing-columns-6);
+  --spacing-columns-10: 276;
+  --spacing-columns-11: 305;
+  --spacing-columns-12: 335;
+  --spacing-columns-1: 10;
+  --spacing-columns-2: 39;
+  --spacing-columns-3: 69;
+  --spacing-columns-4: 98;
+  --spacing-columns-5: 128;
+  --spacing-columns-6: 157;
+  --spacing-columns-7: 187;
+  --spacing-columns-8: 217;
+  --spacing-columns-9: 246;
+  --spacing-padding-10xl: var(--19xl-300px);
+  --spacing-padding-11xl: var(--20xl-400px);
+  --spacing-padding-2xl: var(--l-24px);
+  --spacing-padding-2xs: var(--3xs-4px);
+  --spacing-padding-3xl: var(--2xl-32px);
+  --spacing-padding-4xl: var(--6xl-48px);
+  --spacing-padding-5xl: var(--7xl-56px);
+  --spacing-padding-6xl: var(--8xl-60px);
+  --spacing-padding-7xl: var(--14xl-120px);
+  --spacing-padding-8xl: var(--16xl-160px);
+  --spacing-padding-9xl: var(--17xl-200px);
+  --spacing-padding-lg: var(--s-16px);
+  --spacing-padding-m: var(--xs-12px);
+  --spacing-padding-sm: var(--2xs-8px);
+  --spacing-padding-xl: var(--m-20px);
+  --spacing-padding-xxs: var(--3xs-4px);
+  --spacing-page-50-width: 187.5;
+  --spacing-page-page-gutters: 20;
+  --spacing-page-page-margins: 20;
+  --spacing-page-vertical-component-padding: var(--spacing-padding-2xl);
+  --spacing-page-viewport-height: 667;
+  --spacing-page-viewport-width: 375;
+}
+
+:root[data-mode="1440"] {
+  --font-family-body: "Swiss721 BT";
+  --font-family-caption: "Swiss721 BT";
+  --font-family-header: "Swiss721 BT";
+  --font-size-3xl-h4: 22;
+  --font-size-4xl-h3: 26;
+  --font-size-5xl-h2: 36;
+  --font-size-6xl-h1: 50;
+  --font-size-base: 18;
+  --font-size-medium: 16;
+  --font-weight-bold: "Bold";
+  --font-weight-light: "Light";
+  --font-weight-medium: "Medium";
+  --font-weight-regular: "Regular";
+  --spacing-column-layouts-12-12-10-10: var(--spacing-columns-10);
+  --spacing-column-layouts-12-12-3-3: var(--spacing-columns-3);
+  --spacing-column-layouts-12-12-4-4: var(--spacing-columns-4);
+  --spacing-column-layouts-12-12-6-6: var(--spacing-columns-6);
+  --spacing-column-layouts-12-12-8-8: var(--spacing-columns-8);
+  --spacing-column-layouts-12-4-4-4: var(--spacing-columns-4);
+  --spacing-column-layouts-12-5-5-5: var(--spacing-columns-5);
+  --spacing-column-layouts-12-6-3-3: var(--spacing-columns-3);
+  --spacing-column-layouts-12-6-4-4: var(--spacing-columns-4);
+  --spacing-column-layouts-12-6-6-6: var(--spacing-columns-6);
+  --spacing-column-layouts-12-7-7-7: var(--spacing-columns-7);
+  --spacing-column-layouts-12-8-8-8: var(--spacing-columns-8);
+  --spacing-column-layouts-3-3-2-2: var(--spacing-columns-2);
+  --spacing-column-layouts-50-50: var(--spacing-page-50-width);
+  --spacing-column-layouts-6-3-3-3: var(--spacing-columns-3);
+  --spacing-columns-10: 1078;
+  --spacing-columns-11: 1189;
+  --spacing-columns-12: 1300;
+  --spacing-columns-1: 78;
+  --spacing-columns-2: 189;
+  --spacing-columns-3: 300;
+  --spacing-columns-4: 411;
+  --spacing-columns-5: 522;
+  --spacing-columns-6: 634;
+  --spacing-columns-7: 745;
+  --spacing-columns-8: 856;
+  --spacing-columns-9: 967;
+  --spacing-padding-10xl: var(--21xl-500px);
+  --spacing-padding-11xl: var(--22xl-700px);
+  --spacing-padding-2xl: var(--4xl-40px);
+  --spacing-padding-2xs: var(--2xs-8px);
+  --spacing-padding-3xl: var(--8xl-60px);
+  --spacing-padding-4xl: var(--12xl-80px);
+  --spacing-padding-5xl: var(--13xl-100px);
+  --spacing-padding-6xl: var(--15xl-140px);
+  --spacing-padding-7xl: var(--17xl-200px);
+  --spacing-padding-8xl: var(--19xl-300px);
+  --spacing-padding-9xl: var(--20xl-400px);
+  --spacing-padding-lg: var(--m-20px);
+  --spacing-padding-m: var(--s-16px);
+  --spacing-padding-sm: var(--xs-12px);
+  --spacing-padding-xl: var(--xl-28px);
+  --spacing-padding-xxs: var(--3xs-4px);
+  --spacing-page-50-width: 720;
+  --spacing-page-page-gutters: 33;
+  --spacing-page-page-margins: 70;
+  --spacing-page-vertical-component-padding: var(--spacing-padding-4xl);
+  --spacing-page-viewport-height: 832;
+  --spacing-page-viewport-width: 1440;
+}
+
+:root[data-mode="1920"] {
+  --font-family-body: "Swiss721 BT";
+  --font-family-caption: "Swiss721 BT";
+  --font-family-header: "Swiss721 BT";
+  --font-size-3xl-h4: 22;
+  --font-size-4xl-h3: 26;
+  --font-size-5xl-h2: 36;
+  --font-size-6xl-h1: 50;
+  --font-size-base: 18;
+  --font-size-medium: 16;
+  --font-weight-bold: "Bold";
+  --font-weight-light: "Light";
+  --font-weight-medium: "Medium";
+  --font-weight-regular: "Regular";
+  --spacing-column-layouts-12-12-10-10: var(--spacing-columns-10);
+  --spacing-column-layouts-12-12-3-3: var(--spacing-columns-3);
+  --spacing-column-layouts-12-12-4-4: var(--spacing-columns-4);
+  --spacing-column-layouts-12-12-6-6: var(--spacing-columns-6);
+  --spacing-column-layouts-12-12-8-8: var(--spacing-columns-8);
+  --spacing-column-layouts-12-4-4-4: var(--spacing-columns-4);
+  --spacing-column-layouts-12-5-5-5: var(--spacing-columns-5);
+  --spacing-column-layouts-12-6-3-3: var(--spacing-columns-3);
+  --spacing-column-layouts-12-6-4-4: var(--spacing-columns-4);
+  --spacing-column-layouts-12-6-6-6: var(--spacing-columns-6);
+  --spacing-column-layouts-12-7-7-7: var(--spacing-columns-5);
+  --spacing-column-layouts-12-8-8-8: var(--spacing-columns-8);
+  --spacing-column-layouts-3-3-2-2: var(--spacing-columns-2);
+  --spacing-column-layouts-50-50: var(--spacing-page-50-width);
+  --spacing-column-layouts-6-3-3-3: var(--spacing-columns-3);
+  --spacing-columns-10: 1078;
+  --spacing-columns-11: 1189;
+  --spacing-columns-12: 1300;
+  --spacing-columns-1: 78;
+  --spacing-columns-2: 189;
+  --spacing-columns-3: 300;
+  --spacing-columns-4: 411;
+  --spacing-columns-5: 522;
+  --spacing-columns-6: 634;
+  --spacing-columns-7: 745;
+  --spacing-columns-8: 856;
+  --spacing-columns-9: 967;
+  --spacing-padding-10xl: var(--22xl-700px);
+  --spacing-padding-11xl: var(--23xl-800px);
+  --spacing-padding-2xl: var(--6xl-48px);
+  --spacing-padding-2xs: var(--2xs-8px);
+  --spacing-padding-3xl: var(--10xl-68px);
+  --spacing-padding-4xl: var(--13xl-100px);
+  --spacing-padding-5xl: var(--14xl-120px);
+  --spacing-padding-6xl: var(--16xl-160px);
+  --spacing-padding-7xl: var(--18xl-240px);
+  --spacing-padding-8xl: var(--20xl-400px);
+  --spacing-padding-9xl: var(--21xl-500px);
+  --spacing-padding-lg: var(--xl-28px);
+  --spacing-padding-m: var(--m-20px);
+  --spacing-padding-sm: var(--xs-12px);
+  --spacing-padding-xl: var(--3xl-36px);
+  --spacing-padding-xxs: var(--3xs-4px);
+  --spacing-page-50-width: 960;
+  --spacing-page-page-gutters: 33;
+  --spacing-page-page-margins: 310;
+  --spacing-page-vertical-component-padding: var(--spacing-padding-4xl);
+  --spacing-page-viewport-height: 1080;
+  --spacing-page-viewport-width: 1920;
+}
+
+:root[data-mode="768"] {
+  --font-family-body: "Swiss721 BT";
+  --font-family-caption: "Swiss721 BT";
+  --font-family-header: "Swiss721 BT";
+  --font-size-3xl-h4: 18;
+  --font-size-4xl-h3: 22;
+  --font-size-5xl-h2: 26;
+  --font-size-6xl-h1: 32;
+  --font-size-base: 16;
+  --font-size-medium: 14;
+  --font-weight-bold: "Bold";
+  --font-weight-light: "Light";
+  --font-weight-medium: "Medium";
+  --font-weight-regular: "Regular";
+  --spacing-column-layouts-12-12-10-10: var(--spacing-columns-12);
+  --spacing-column-layouts-12-12-3-3: var(--spacing-columns-12);
+  --spacing-column-layouts-12-12-4-4: var(--spacing-columns-12);
+  --spacing-column-layouts-12-12-6-6: var(--spacing-columns-12);
+  --spacing-column-layouts-12-12-8-8: var(--spacing-columns-12);
+  --spacing-column-layouts-12-4-4-4: var(--spacing-columns-4);
+  --spacing-column-layouts-12-5-5-5: var(--spacing-columns-5);
+  --spacing-column-layouts-12-6-3-3: var(--spacing-columns-6);
+  --spacing-column-layouts-12-6-4-4: var(--spacing-columns-6);
+  --spacing-column-layouts-12-6-6-6: var(--spacing-columns-6);
+  --spacing-column-layouts-12-7-7-7: var(--spacing-columns-7);
+  --spacing-column-layouts-12-8-8-8: var(--spacing-columns-8);
+  --spacing-column-layouts-3-3-2-2: var(--spacing-columns-3);
+  --spacing-column-layouts-50-50: var(--spacing-page-viewport-width);
+  --spacing-column-layouts-6-3-3-3: var(--spacing-columns-3);
+  --spacing-columns-10: 585;
+  --spacing-columns-11: 647;
+  --spacing-columns-12: 708;
+  --spacing-columns-1: 32;
+  --spacing-columns-2: 93;
+  --spacing-columns-3: 155;
+  --spacing-columns-4: 216;
+  --spacing-columns-5: 278;
+  --spacing-columns-6: 339;
+  --spacing-columns-7: 401;
+  --spacing-columns-8: 462;
+  --spacing-columns-9: 524;
+  --spacing-padding-10xl: var(--20xl-400px);
+  --spacing-padding-11xl: var(--21xl-500px);
+  --spacing-padding-2xl: var(--xl-28px);
+  --spacing-padding-2xs: var(--3xs-4px);
+  --spacing-padding-3xl: var(--4xl-40px);
+  --spacing-padding-4xl: var(--8xl-60px);
+  --spacing-padding-5xl: var(--10xl-68px);
+  --spacing-padding-6xl: var(--12xl-80px);
+  --spacing-padding-7xl: var(--16xl-160px);
+  --spacing-padding-8xl: var(--18xl-240px);
+  --spacing-padding-9xl: var(--19xl-300px);
+  --spacing-padding-lg: var(--s-16px);
+  --spacing-padding-m: var(--xs-12px);
+  --spacing-padding-sm: var(--2xs-8px);
+  --spacing-padding-xl: var(--m-20px);
+  --spacing-padding-xxs: var(--3xs-4px);
+  --spacing-page-50-width: 384;
+  --spacing-page-page-gutters: 30;
+  --spacing-page-page-margins: 30;
+  --spacing-page-vertical-component-padding: var(--spacing-padding-3xl);
+  --spacing-page-viewport-height: 667;
+  --spacing-page-viewport-width: 768;
+}
+
+:root {
+  --global-black: rgb(0,0,0);
+  --global-grey: rgb(151,151,151);
+  --global-white: rgb(255,255,255);
+  --primary-ec-dark-blue: rgb(0,48,87);
+  --primary-light-blue: rgb(37,178,211);
+  --primary-lighter-blue: rgb(229,244,248);
+  --primary-medium-blue: rgb(0,114,146);
+  --secondary-brown: rgb(43,34,10);
+  --secondary-light-pink: rgb(254,194,219);
+  --secondary-mature-green: rgb(94,121,18);
+  --secondary-mature-orange: rgb(197,84,35);
+  --secondary-mature-pink: rgb(169,18,85);
+  --secondary-mature-purple: rgb(112,81,145);
+  --secondary-mature-yellow: rgb(137,118,22);
+}
+
+:root {
+  --brand-blaze-orange-100: rgb(254,235,214);
+  --brand-blaze-orange-200: rgb(252,211,172);
+  --brand-blaze-orange-500-brand: rgb(244,106,27);
+  --brand-slate-300: rgb(203,213,225);
+  --brand-slate-500: rgb(100,116,139);
+  --brand-slate-700: rgb(51,65,85);
+  --brand-slate-900: rgb(15,23,42);
+  --brand-white: rgb(255,255,255);
+  --mono-white-50: rgb(255,255,255);
+}
+
+:root[data-mode="768"] {
+  --font-size-2xl-h4: 28;
+  --font-size-base-body: 18;
+  --font-size-l-h6: 20;
+  --font-size-s: 15;
+  --spacing-columns-12-2: 696;
+  --spacing-columns-4-2: 208;
+  --spacing-columns-8-2: 452;
+  --spacing-padding-viewport-width: 768;
+  --spacing-scale-2xl: 72;
+  --spacing-scale-2xs: 9;
+  --spacing-scale-3xs: 5;
+  --spacing-scale-l: 36;
+  --spacing-scale-m: 27;
+  --spacing-scale-s: 18;
+  --spacing-scale-xl: 54;
+}
+
+:root[data-mode="1280"] {
+  --font-size-2xl-h4: 35;
+  --font-size-base-body: 20;
+  --font-size-l-h6: 24;
+  --font-size-s: 16;
+  --spacing-columns-12-2: 1200;
+  --spacing-columns-4-2: 373;
+  --spacing-columns-8-2: 787;
+  --spacing-padding-viewport-width: 1280;
+  --spacing-scale-2xl: 80;
+  --spacing-scale-2xs: 10;
+  --spacing-scale-3xs: 5;
+  --spacing-scale-l: 40;
+  --spacing-scale-m: 30;
+  --spacing-scale-s: 20;
+  --spacing-scale-xl: 60;
+}
+
+:root[data-mode="1920"] {
+  --font-size-2xl-h4: 43;
+  --font-size-base-body: 22;
+  --font-size-l-h6: 28;
+  --font-size-s: 18;
+  --spacing-columns-12-2: 1788;
+  --spacing-columns-4-2: 552;
+  --spacing-columns-8-2: 1170;
+  --spacing-padding-viewport-width: 1920;
+  --spacing-scale-2xl: 88;
+  --spacing-scale-2xs: 11;
+  --spacing-scale-3xs: 6;
+  --spacing-scale-l: 44;
+  --spacing-scale-m: 33;
+  --spacing-scale-s: 22;
+  --spacing-scale-xl: 66;
+}
+
+:root {
+  --body-font: "Modern Era";
+  --body-weight: "Regular";
+  --heading-font: "Modern Era";
+  --heading-weight: "Regular";
+}
+
+/* Raw size/spacing scale (unitless — multiply by 1px where a length is needed). */
+:root {
+  --10xl-68px: 68; /* @kind spacing */
+  --11xl-72px: 72; /* @kind spacing */
+  --12xl-80px: 80; /* @kind spacing */
+  --13xl-100px: 100; /* @kind spacing */
+  --14xl-120px: 120; /* @kind spacing */
+  --15xl-140px: 140; /* @kind spacing */
+  --16xl-160px: 160; /* @kind spacing */
+  --17xl-200px: 200; /* @kind spacing */
+  --18xl-240px: 240; /* @kind spacing */
+  --19xl-300px: 300; /* @kind spacing */
+  --20xl-400px: 400; /* @kind spacing */
+  --21xl-500px: 500; /* @kind spacing */
+  --22xl-700px: 700; /* @kind spacing */
+  --23xl-800px: 800; /* @kind spacing */
+  --24xl-900px: 900; /* @kind spacing */
+  --2xl-32px: 32; /* @kind spacing */
+  --2xs-8px: 8; /* @kind spacing */
+  --3xl-36px: 36; /* @kind spacing */
+  --3xs-4px: 4; /* @kind spacing */
+  --4xl-40px: 40; /* @kind spacing */
+  --5xl-44px: 44; /* @kind spacing */
+  --6xl-48px: 48; /* @kind spacing */
+  --7xl-56px: 56; /* @kind spacing */
+  --8xl-60px: 60; /* @kind spacing */
+  --9xl-64px: 64; /* @kind spacing */
+  --l-24px: 24; /* @kind spacing */
+  --m-20px: 20; /* @kind spacing */
+  --s-16px: 16; /* @kind spacing */
+  --xl-28px: 28; /* @kind spacing */
+  --xs-12px: 12; /* @kind spacing */
+}

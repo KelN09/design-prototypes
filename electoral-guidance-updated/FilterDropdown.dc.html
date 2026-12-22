@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Filter dropdown</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/electoral-commission/styles.css">
+<link rel="stylesheet" href="ec-site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="gd-filter" id="{{uid}}">
+<sc-if value="{{disabled}}" hint-placeholder-val="{{ false }}"><button type="button" class="gd-select" disabled="{{ true }}" aria-disabled="true" title="Not available for the selected audience" style="opacity: 0.45; cursor: not-allowed;"><span>{{label}}</span><span class="gd-chev"><svg width="12" height="7.199999999999999" viewBox="0 0 10 6" fill="none" aria-hidden="true" style="transform: rotate(0deg);"><path d="M1 1l4 4 4-4" stroke="#003057" stroke-width="2"></path></svg></span></button></sc-if>
+<sc-if value="{{enabled}}" hint-placeholder-val="{{ true }}"><button type="button" class="gd-select" aria-expanded="{{open}}" onClick="{{toggleOpen}}"><span>{{buttonLabel}}</span><span class="gd-chev"><svg width="12" height="7.199999999999999" viewBox="0 0 10 6" fill="none" aria-hidden="true" style="transform: rotate(0deg);"><path d="M1 1l4 4 4-4" stroke="#003057" stroke-width="2"></path></svg></span></button>
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><ul class="gd-menu" id="{{uid}}-m" role="listbox" aria-multiselectable="true" aria-label="{{label}}"><sc-for list="{{items}}" as="o" hint-placeholder-count="4"><li role="option" aria-selected="{{o.sel}}" class="{{o.cls}}" onClick="{{o.pick}}"><span class="gd-opt-label"><span class="gd-uline">{{o.label}}</span></span><sc-if value="{{o.sel}}" hint-placeholder-val="{{ false }}"><svg class="gd-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 6 11-13"></path></svg></sc-if></li></sc-for></ul></sc-if></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label": {"editor": "text", "default": "Location"}, "options": {"editor": null, "tsType": "string[]"}, "selected": {"editor": null, "tsType": "string[]"}, "disabled": {"editor": "boolean", "default": false}, "onToggle": {"editor": null, "tsType": "(option: string) => void"}, "$preview": {"width": 320, "height": 420}}'>
+class Component extends DCLogic {
+  state = { open: false };
+  uid = 'fd' + Math.random().toString(36).slice(2, 8);
+  componentDidMount() {
+    this.onDown = (e) => {
+      if (!this.state.open) return;
+      const el = document.getElementById(this.uid);
+      if (el && !el.contains(e.target)) this.setState({ open: false });
+    };
+    document.addEventListener('mousedown', this.onDown);
+  }
+  componentWillUnmount() { document.removeEventListener('mousedown', this.onDown); }
+  componentDidUpdate() {
+    // Cut the list off at the 8th option; anything beyond scrolls inside.
+    const opened = this.state.open && !this.wasOpen;
+    this.wasOpen = this.state.open;
+    if (opened) {
+      const ul = document.getElementById(this.uid + '-m');
+      if (ul) {
+        const items = ul.children;
+        ul.style.maxHeight = items.length > 8 ? (items[7].offsetTop + items[7].offsetHeight) + 'px' : 'none';
+      }
+    }
+  }
+  renderVals() {
+    const p = this.props;
+    const label = p.label ?? 'Location';
+    const selected = p.selected ?? [];
+    const options = p.options ?? ['England', 'Northern Ireland', 'Scotland', 'Wales'];
+    const disabled = !!p.disabled;
+    return {
+      uid: this.uid, label, disabled, enabled: !disabled, open: this.state.open,
+      buttonLabel: label + (selected.length > 0 ? ' (' + selected.length + ')' : ''),
+      toggleOpen: () => this.setState({ open: !this.state.open }),
+      items: options.map((o) => {
+        const sel = selected.includes(o);
+        return { label: o, sel, cls: 'gd-opt' + (sel ? ' is-sel' : ''), pick: () => p.onToggle && p.onToggle(o) };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>
